@@ -60,7 +60,7 @@ function App() {
     <AuthProvider>
       <LoadingScreen onComplete={() => setIsAppLoaded(true)} duration={3000} />
       {isAppLoaded && (
-        <Router>
+        <Router basename={import.meta.env.BASE_URL}>
           <div className="app">
             <Routes>
               <Route path="/" element={<HomePage />} />

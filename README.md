@@ -1,16 +1,46 @@
-# React + Vite
+# Medi-8R
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A creator-economy talent marketplace web application connecting media creators (videographers, video editors, influencers, cameramen, thumbnail designers, scriptwriters, and voiceover artists) with brands and agencies.
 
-Currently, two official plugins are available:
+**Live Demo:** [https://rishav-raj-genx.github.io/Medi-8R/](https://rishav-raj-genx.github.io/Medi-8R/)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- **Landing Experience:** Animated loading sequence, hero showcase with category counters, partner brand strip, interactive role cards, workflow process timeline, and onboarding/details modals.
+- **Role-Based Auth Pages:** `/login` and `/signup` flows integrated with Firebase Authentication and Firestore (`src/firebase.js`, `src/context/AuthContext.jsx`).
+- **Graceful Offline Fallback:** When Firebase environment variables (`VITE_FIREBASE_*`) are not configured, the application renders safely without crashing by falling back to a stubbed auth client.
+- **Contact Intake Form:** Interactive inquiry form (`ContactForm`) pre-selectable by creator role.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the Oxlint configuration
+- **Frontend:** React 19, Vite 8, React Router DOM 7, Lucide Icons, CSS3
+- **Auth & Database (Optional):** Firebase Auth & Cloud Firestore
+- **Linting:** Oxlint
+- **Hosting:** GitHub Pages (automated via GitHub Actions)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Getting Started
+
+```bash
+git clone https://github.com/rishav-raj-genx/Medi-8R.git
+cd Medi-8R
+pnpm install
+cp .env.example .env   # Optional: populate VITE_FIREBASE_* keys
+pnpm dev
+```
+
+### Build & Lint
+
+```bash
+pnpm lint
+pnpm build
+```
+
+> **Automated Tests:** No automated unit test suite is configured; verified via `oxlint` (0 errors), `vite build`, and live browser verification.
+
+## Known Limitations
+
+- The hosted GitHub Pages demo runs without live Firebase credentials configured, so authentication and Firestore persistence require supplying your own `VITE_FIREBASE_*` keys locally or in deployment variables.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).

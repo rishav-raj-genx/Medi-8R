@@ -39,7 +39,7 @@ const Hero = () => {
       element.scrollIntoView({ behavior: 'smooth' });
       window.dispatchEvent(new CustomEvent('setContactRole', { detail: role }));
     } else {
-      window.location.href = '/#contact';
+      window.location.href = `${import.meta.env.BASE_URL}#contact`;
     }
   };
 
