@@ -52,6 +52,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -437,12 +438,17 @@ input, select, textarea {
 /* Mobile hamburger */
 .navbar-hamburger {
   display: none;
-  flex-direction: column;
-  gap: 5px;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
   cursor: pointer;
   background: none;
   border: none;
   padding: 4px;
+}
+
+.navbar-mobile-actions {
+  display: none;
 }
 
 .navbar-hamburger span {
@@ -1020,6 +1026,12 @@ input, select, textarea {
   padding: 48px;
 }
 
+.contact-info,
+.contact-form,
+.form-group {
+  min-width: 0;
+}
+
 .contact-info h2 {
   font-size: 2.2rem;
   font-weight: 800;
@@ -1083,6 +1095,9 @@ input, select, textarea {
 .form-group input,
 .form-group select,
 .form-group textarea {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   padding: 14px 16px;
   background: rgba(0, 0, 0, 0.3);
   border: 1px solid var(--border-subtle);
@@ -1114,7 +1129,7 @@ input, select, textarea {
 @media (max-width: 768px) {
   .contact-wrapper {
     grid-template-columns: 1fr;
-    padding: 32px;
+    padding: 28px 20px;
   }
   .form-row {
     grid-template-columns: 1fr;
@@ -1648,6 +1663,14 @@ input, select, textarea {
   z-index: 999;
 }
 
+.navbar-links--open .navbar-mobile-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  padding-top: 8px;
+}
+
 @media (max-width: 900px) {
   .navbar-greeting {
     display: none;
@@ -1810,15 +1833,16 @@ input, select, textarea {
 
 .verification-badge {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
   margin-top: 16px;
-  padding: 8px 12px;
-  background-color: rgba(243, 244, 246, 0.85);
+  padding: 8px 14px;
+  background-color: rgba(243, 244, 246, 0.92);
   border: 1px solid #e5e7eb;
   border-radius: 50px;
   font-size: 0.85rem;
-  color: #374151;
+  color: #1f2937;
   font-family: system-ui, -apple-system, sans-serif;
   justify-content: center;
 }

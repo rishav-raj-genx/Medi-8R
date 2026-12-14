@@ -23,8 +23,8 @@ const Navbar = () => {
     const element = document.getElementById(id);
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
-    } else if (window.location.pathname !== '/') {
-      window.location.href = `/#${id}`;
+    } else {
+      window.location.href = `${import.meta.env.BASE_URL}#${id}`;
     }
   };
 
@@ -42,6 +42,35 @@ const Navbar = () => {
           <a href="#process" onClick={(e) => handleScrollTo(e, 'process')}>How It Works</a>
           <a href="#brands" onClick={(e) => handleScrollTo(e, 'brands')}>Brands</a>
           <a href="#contact" onClick={(e) => handleScrollTo(e, 'contact')}>Contact</a>
+          <div className="navbar-mobile-actions">
+            {user ? (
+              <button
+                className="btn-skew btn-skew--outline"
+                onClick={() => {
+                  setMobileOpen(false);
+                  logout();
+                }}
+              >
+                <span>
+                  <LogOut size={14} style={{ marginRight: '4px', verticalAlign: 'middle' }} />
+                  Log Out
+                </span>
+              </button>
+            ) : (
+              <>
+                <Link to="/login" onClick={() => setMobileOpen(false)}>
+                  <button className="btn-skew btn-skew--outline">
+                    <span>Log In</span>
+                  </button>
+                </Link>
+                <Link to="/signup" onClick={() => setMobileOpen(false)}>
+                  <button className="btn-skew btn-skew--cyan">
+                    <span>Sign Up</span>
+                  </button>
+                </Link>
+              </>
+            )}
+          </div>
         </div>
 
         <div className="navbar-actions">
